@@ -22,6 +22,8 @@ import logging
 import logging.handlers
 import os
 import sys
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -266,10 +268,37 @@ async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE):
         pass  # never let the error handler itself raise
 
 
+def _start_health_check_server():
+    """
+    Hugging Face Spaces (Docker SDK) needs something listening on a port to
+    mark the Space as 'Running' -- this bot has no HTTP API of its own (it's
+    long-polling Telegram), so this is purely a health-check stub. Harmless
+    on any other host; just an extra background thread.
+    """
+    port = int(os.environ.get("PORT", "7860"))
+
+    class _Health(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.end_headers()
+            self.wfile.write(b"ok")
+
+        def log_message(self, *args):
+            pass  # don't spam the real log with health-check hits
+
+    server = HTTPServer(("0.0.0.0", port), _Health)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    logger.info(f"Health check server listening on port {port}")
+
+
 def main():
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not token:
         raise RuntimeError("TELEGRAM_BOT_TOKEN env var is not set.")
+
+    _start_health_check_server()
 
     from core.security import ALLOWED_USER_IDS
     if not ALLOWED_USER_IDS:
