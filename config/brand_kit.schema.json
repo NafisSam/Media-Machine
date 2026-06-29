@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Brand Kit",
+  "description": "Everything brand-specific lives here. Nothing else in the codebase should hardcode a name, color, tone, or link. To onboard a new brand, copy config/brand_kits/example.json, fill it out, and point BRAND_KIT_PATH at it. No code changes needed.",
+  "type": "object",
+  "required": ["brand_id", "name", "voice", "colors", "fonts", "departments", "platforms"],
+  "properties": {
+    "brand_id": { "type": "string", "description": "slug, e.g. 'src_tms_iau'" },
+    "name": { "type": "string", "description": "Display name shown on cards, e.g. 'SRC TMS IAU'" },
+    "name_local": { "type": "string", "description": "Native-language name, e.g. Persian name, rendered RTL if rtl=true" },
+    "rtl": { "type": "boolean", "default": false },
+    "language": { "type": "string", "description": "Primary caption/content language, e.g. 'fa' or 'en'" },
+    "tagline": { "type": "string" },
+    "voice": {
+      "type": "object",
+      "description": "Drives the LLM system prompt. Keep this short and concrete -- adjectives plus 2-3 example sentences beat a paragraph.",
+      "properties": {
+        "tone_adjectives": { "type": "array", "items": { "type": "string" } },
+        "do": { "type": "array", "items": { "type": "string" }, "description": "Concrete voice rules, e.g. 'short sentences', 'no emoji spam'" },
+        "dont": { "type": "array", "items": { "type": "string" } },
+        "example_captions": { "type": "array", "items": { "type": "string" }, "description": "2-4 real or model captions in the target voice, used as few-shot examples" }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "description": "Hex colors. 'primary'/'secondary'/'accent' are required; everything else is optional extras.",
+      "required": ["primary", "secondary", "accent", "background", "text"],
+      "properties": {
+        "primary": { "type": "string" },
+        "secondary": { "type": "string" },
+        "accent": { "type": "string" },
+        "background": { "type": "string" },
+        "text": { "type": "string" },
+        "text_muted": { "type": "string" }
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "required": ["heading", "body"],
+      "properties": {
+        "heading": { "type": "string", "description": "filename in /fonts, e.g. 'Vazirmatn-Bold.ttf'" },
+        "body": { "type": "string" },
+        "mono": { "type": "string", "description": "for tags/labels, e.g. 'JetBrainsMono-Regular.ttf'" }
+      }
+    },
+    "logo_path": { "type": "string", "description": "optional path to a logo PNG with transparency" },
+    "departments": {
+      "type": "array",
+      "description": "Optional tag/category system. Leave empty array if the brand has none.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "color"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "color": { "type": "string", "description": "hex" }
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "channel": { "type": "string" },
+        "website": { "type": "string" }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "description": "Guardrails the LLM must respect before a post is approved.",
+      "properties": {
+        "no_unverified_claims": { "type": "boolean", "default": true },
+        "banned_phrases": { "type": "array", "items": { "type": "string" } },
+        "require_source_for_topics": { "type": "array", "items": { "type": "string" }, "description": "e.g. ['medical', 'health', 'statistics'] -- if a post touches these, the LLM must flag rather than assert" }
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "description": "Which platform specs (from platform_specs.py) this brand posts to, in priority order.",
+      "items": { "type": "string" }
+    }
+  }
+}

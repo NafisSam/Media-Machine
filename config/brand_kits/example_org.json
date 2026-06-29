@@ -1,0 +1,41 @@
+{
+  "brand_id": "example_org",
+  "name": "Example Org",
+  "name_local": null,
+  "rtl": false,
+  "language": "en",
+  "tagline": "Replace this whole file to onboard a new brand. No code changes needed.",
+  "voice": {
+    "tone_adjectives": ["friendly", "direct", "no corporate jargon"],
+    "do": ["short sentences", "one clear point per post"],
+    "dont": ["no buzzwords", "no exclamation-mark stacking"],
+    "example_captions": [
+      "We're testing a new way to do X. Here's what changed and why it matters to you."
+    ]
+  },
+  "colors": {
+    "primary": "#1A1A2E",
+    "secondary": "#0F8B8D",
+    "accent": "#F2B134",
+    "background": "#FFFFFF",
+    "text": "#1A1A2E",
+    "text_muted": "#6B7280"
+  },
+  "fonts": {
+    "heading": "JetBrainsMono-Bold.ttf",
+    "body": "JetBrainsMono-Regular.ttf",
+    "mono": "JetBrainsMono-Regular.ttf"
+  },
+  "logo_path": null,
+  "departments": [],
+  "links": {
+    "channel": "@example_channel",
+    "website": "https://example.com"
+  },
+  "safety": {
+    "no_unverified_claims": true,
+    "banned_phrases": [],
+    "require_source_for_topics": []
+  },
+  "platforms": ["telegram"]
+}

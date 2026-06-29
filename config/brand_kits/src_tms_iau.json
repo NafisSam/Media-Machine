@@ -1,0 +1,56 @@
+{
+  "brand_id": "src_tms_iau",
+  "name": "SRC TMS IAU",
+  "name_local": "کمیته تحقیقات دانشجویی، علوم پزشکی تهران، آزاد",
+  "rtl": true,
+  "language": "fa",
+  "tagline": "Student Research Committee — Tehran Medical Sciences, IAU",
+  "voice": {
+    "tone_adjectives": ["credible", "energetic", "clear", "student-peer not institutional"],
+    "do": [
+      "write like a knowledgeable peer talking to other med students, not an admin announcement",
+      "keep sentences short, scannable on a phone screen",
+      "lead with why it matters to a med student's actual workload or career, not generic enthusiasm",
+      "use exact dates/numbers when given, never round vaguely"
+    ],
+    "dont": [
+      "no emoji spam (max 1-2 per post)",
+      "no unverified medical or statistical claims",
+      "no corporate-sounding filler like 'we are excited to announce'"
+    ],
+    "example_captions": [
+      "ددلاین ثبت‌نام کارگاه رفرنس‌نویسی: ۵ تیر. ظرفیت محدوده، اگه می‌خوای جا داشته باشی الان ثبت‌نام کن.",
+      "نتایج داوری مقالات این دوره اعلام شد. لیست کامل رو در کانال پین کردیم."
+    ]
+  },
+  "colors": {
+    "primary": "#0B2545",
+    "secondary": "#1B998B",
+    "accent": "#E9B44C",
+    "background": "#F7F9FB",
+    "text": "#0B2545",
+    "text_muted": "#5C7080"
+  },
+  "fonts": {
+    "heading": "Vazirmatn-Bold.ttf",
+    "body": "Vazirmatn-Regular.ttf",
+    "mono": "JetBrainsMono-Regular.ttf"
+  },
+  "logo_path": null,
+  "departments": [
+    { "id": "education", "label": "آموزش", "color": "#E9B44C" },
+    { "id": "research", "label": "پژوهش", "color": "#7C5CBF" },
+    { "id": "tech_innovation", "label": "فناوری و نوآوری", "color": "#1B998B" },
+    { "id": "media_pr", "label": "رسانه و روابط عمومی", "color": "#D6336C" }
+  ],
+  "links": {
+    "channel": "@SRC_TMS_IAU",
+    "website": null
+  },
+  "safety": {
+    "no_unverified_claims": true,
+    "banned_phrases": ["تضمین قطعی", "صد در صد"],
+    "require_source_for_topics": ["medical", "health", "statistics", "research findings"]
+  },
+  "platforms": ["telegram"]
+}

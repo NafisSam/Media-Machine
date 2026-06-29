@@ -1,0 +1,10 @@
+services:
+  media-machine-bot:
+    build: .
+    restart: unless-stopped  # crash or VM reboot -> comes back up automatically
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    # output/ is intentionally NOT persisted as a volume -- generated images
+    # are deleted right after being sent to Telegram (see bot.py _run_mode1)
